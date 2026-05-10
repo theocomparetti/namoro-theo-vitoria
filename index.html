@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="color-scheme" content="only dark">
+<title>Para Vitória Kelly ♥ 1 Ano</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── CONFIGURAÇÕES GERAIS (FORÇAR TEMA ESCURO) ── */
+:root {
+  --rose:   #c2314a;
+  --gold:   #c8a44a;
+  --dark:   #0d0407;
+  --cream:  #faf6ee;
+}
+
+html, body {
+  background: var(--dark) !important;
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  font-family: 'Cormorant Garamond', serif;
+  overflow: hidden; color: #fff;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+.screen {
+  position: fixed; inset: 0; display: none; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 20px; opacity: 0; transition: opacity .6s ease;
+  background: var(--dark) !important; z-index: 10; overflow-y: auto; overflow-x: hidden;
+}
+.screen.active { display: flex; opacity: 1; pointer-events: all; }
+
+/* ── BOTÃO ── */
+.btn {
+  position: relative; background: transparent; border: 1px solid var(--gold); color: var(--gold);
+  padding: 12px 36px; font-size: 1rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .2em; cursor: pointer; transition: all .3s; z-index: 1; margin-top: 25px;
+  border-radius: 4px;
+}
+.btn:hover { background: var(--gold); color: var(--dark); }
+
+/* ── COVER (ECRÃ INICIAL) ── */
+#cover { background: radial-gradient(circle at center, #3d0b1a 0%, #0d0407 80%) !important; }
+.c-title { font-family: 'Great Vibes', cursive; font-size: clamp(3rem, 10vw, 5rem); margin: 10px 0; color: #fff; }
+
+/* ── DINÂMICA POLAROID (O ÁLBUM) ── */
+.photo-stack {
+  position: relative; width: 280px; height: 360px;
+  margin: 30px auto; perspective: 1000px;
+}
+
+.polaroid-card {
+  position: absolute; inset: 0; background: #fff;
+  padding: 12px 12px 50px 12px; border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  cursor: pointer; transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s;
+  user-select: none;
+}
+
+.polaroid-card img {
+  width: 100%; height: 260px; object-fit: cover;
+  border: 1px solid #eee; pointer-events: none; border-radius: 2px;
+}
+
+.polaroid-msg {
+  font-family: 'Great Vibes', cursive; color: #111;
+  font-size: 1.5rem; margin-top: 15px; text-align: center;
+  line-height: 1.1; pointer-events: none;
+}
+
+/* Animação de atirar a foto */
+.polaroid-card.fly-away {
+  transform: translate(200%, -50%) rotate(45deg) !important;
+  opacity: 0; pointer-events: none;
+}
+
+/* ── CARDS FINAIS ── */
+.cards-row { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 20px; max-width: 800px; }
+.card { width: 180px; height: 240px; perspective: 1000px; cursor: pointer; }
+.card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.7s; transform-style: preserve-3d; }
+.card.flip .card-inner { transform: rotateY(180deg); }
+.cf, .cb { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; border: 1px solid var(--gold); }
+.cf { background: #1a0810; color: var(--gold); }
+.cf h3 { font-family: 'Great Vibes', cursive; font-size: 2rem; margin-bottom: 10px; }
+.cb { background: var(--cream); color: #1a0810; transform: rotateY(180deg); font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; line-height: 1.5; }
+
+/* ── CUPÕES ── */
+#coupons-screen { background: radial-gradient(ellipse at 50% 10%, #2a0a12 0%, #0d0407 80%) !important; }
+.cupom { background: #1a0810; border: 1px solid var(--gold); padding: 20px; border-radius: 10px; width: 260px; position: relative; margin: 10px; cursor: pointer; transition: transform 0.3s; }
+.cupom:hover { transform: translateY(-5px); }
+.cupom h4 { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 8px; }
+.cupom p { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.4; }
+.stamp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(2) rotate(-20deg); transition: all 0.4s; background: rgba(0,0,0,0.75); border-radius: 10px; }
+.cupom.used .stamp { opacity: 1; transform: scale(1) rotate(-20deg); pointer-events: none; }
+.stamp span { border: 3px solid #e8637a; color: #e8637a; padding: 5px 15px; font-weight: bold; text-transform: uppercase; border-radius: 5px; font-size: 1.2rem; }
+
+/* ── CARTA E MURAL FINAL ── */
+#letter-screen { justify-content: flex-start; padding-top: 50px; }
+.letter-layout { display: flex; flex-direction: row; flex-wrap: wrap; gap: 40px; justify-content: center; align-items: flex-start; padding-bottom: 50px; max-width: 1000px; width: 100%; }
+.letter { background: var(--cream); color: #1a0a0e; padding: 40px; border-radius: 5px; max-width: 500px; width: 100%; text-align: left; box-shadow: 0 0 40px rgba(200,164,74,0.2); }
+.letter p { font-family: 'Playfair Display', serif; font-style: italic; line-height: 1.8; font-size: 1.1rem; margin-bottom: 20px; font-weight: 600; }
+.extra-photos-grid { display: flex; flex-wrap: wrap; gap: 15px; max-width: 400px; justify-content: center; align-items: center; }
+.extra-polaroid { background: #fff; padding: 6px 6px 20px 6px; width: 130px; transform: rotate(var(--r)); box-shadow: 0 5px 15px rgba(0,0,0,0.5); border-radius: 2px; }
+.extra-polaroid img { width: 100%; height: 110px; object-fit: cover; }
+
+/* ── PERGUNTA E COFRE ── */
+#q-area { position: relative; height: 150px; width: 100%; max-width: 400px; margin: 0 auto; }
+#btn-sim { position: absolute; left: 20%; top: 50%; transform: translateY(-50%); background: var(--gold); color: var(--dark); padding: 15px 40px; font-weight: bold; border-radius: 30px; }
+#btn-nao { position: absolute; right: 20%; top: 50%; transform: translateY(-50%); border: 1px solid rgba(255,255,255,0.4); padding: 15px 30px; border-radius: 30px; transition: 0.15s ease-out; }
+#pwd-err { color: #e8637a; opacity: 0; margin-top: 10px; transition: 0.3s; }
+#pwd { background: transparent; border: none; border-bottom: 2px solid var(--gold); color: var(--gold); font-size: 2rem; text-align: center; outline: none; letter-spacing: 5px; width: 220px; font-family: monospace; }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<section id="cover" class="screen active">
+  <span class="c-date" style="color: var(--gold); font-style: italic; letter-spacing: 2px;">♥ 21 de Maio de 2025 ♥</span>
+  <h1 class="c-title">Feliz 1 Ano,<br>Vitória Kelly</h1>
+  <p style="max-width: 500px; opacity: 0.7; font-style: italic; line-height: 1.6;">
+    O nome da mulher da minha vida é Vitória Kelly. Você é a pessoa mais incrível que eu já conheci. Cada dia que acordo, me vejo a amar-te ainda mais.
+  </p>
+  <button class="btn" onclick="goTo('album')">Ver nossas fotos ♥</button>
+</section>
+
+<section id="album-screen" class="screen">
+  <h2 class="c-title" style="font-size: 2.5rem; margin-bottom: 5px;">Nossas Memórias</h2>
+  <p style="opacity: 0.6; font-style: italic;">Toque na foto para ver a próxima ♥</p>
+  
+  <div class="photo-stack" id="stack">
+    </div>
+
+  <button class="btn" id="btn-next-step" style="display: none;" onclick="goTo('finale')">Continuar... ♥</button>
+</section>
+
+<section id="finale-screen" class="screen">
+  <h2 class="c-title" style="font-size: 2.2rem; margin-bottom: 30px;">Um ano para a eternidade...</h2>
+  <div class="cards-row">
+    <div class="card" onclick="this.classList.toggle('flip')">
+      <div class="card-inner">
+        <div class="cf"><h3>O Começo</h3><span style="font-size: 0.8rem; opacity: 0.6;">toque para ler</span></div>
+        <div class="cb"><p>Conhecer-te foi encontrar a peça que faltava. Desde o primeiro dia eu soube que eras diferente de tudo.</p></div>
+      </div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('flip')">
+      <div class="card-inner">
+        <div class="cf"><h3>O Dia a Dia</h3><span style="font-size: 0.8rem; opacity: 0.6;">toque para ler</span></div>
+        <div class="cb"><p>As nossas risadas no carro, as aventuras e os momentos simples ao teu lado são os meus tesouros favoritos.</p></div>
+      </div>
+    </div>
+    <div class="card" onclick="this.classList.toggle('flip')">
+      <div class="card-inner">
+        <div class="cf"><h3>A Certeza</h3><span style="font-size: 0.8rem; opacity: 0.6;">toque para ler</span></div>
+        <div class="cb"><p>Este é apenas o primeiro de muitos anos. Mal posso esperar pelo resto da vida contigo.</p></div>
+      </div>
+    </div>
+  </div>
+  <button class="btn" onclick="goTo('question')">Tenho uma pergunta ♥</button>
+</section>
+
+<section id="question-screen" class="screen">
+  <h2 style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.5rem; max-width: 500px; margin-bottom: 40px; line-height: 1.5;">
+    Aceitas continuar a ser a dona do meu coração — e aturar-me — por muitos e muitos anos?
+  </h2>
+  <div id="q-area">
+    <button class="btn" id="btn-sim" onclick="simClick()" style="margin: 0; border: none;">SIM! 💛</button>
+    <button class="btn" id="btn-nao" style="margin: 0;">NÃO</button>
+  </div>
+</section>
+
+<section id="coupons-screen" class="screen">
+  <h2 class="c-title" style="font-size: 2.8rem; color: var(--gold); margin-bottom: 10px;">Cupões do Amor</h2>
+  <p style="margin-bottom: 30px; opacity: 0.7; font-style: italic;">Toca para resgatar os teus prémios!</p>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; max-width: 700px;">
+    <div class="cupom" onclick="this.classList.add('used')">
+      <span style="font-size: 2rem; display: block; margin-bottom: 10px;">💆‍♀️</span>
+      <h4>Vale Massagem</h4>
+      <p>Nos pés após um treino cansativo, sem uma única reclamação.</p>
+      <div class="stamp"><span>RESGATADO</span></div>
+    </div>
+    <div class="cupom" onclick="this.classList.add('used')">
+      <span style="font-size: 2rem; display: block; margin-bottom: 10px;">⚽</span>
+      <h4>Vale Timão</h4>
+      <p>Ida ao jogo juntos, com lanche e bilhete por minha conta.</p>
+      <div class="stamp"><span>RESGATADO</span></div>
+    </div>
+    <div class="cupom" onclick="this.classList.add('used')">
+      <span style="font-size: 2rem; display: block; margin-bottom: 10px;">🍝</span>
+      <h4>Vale Jantar</h4>
+      <p>Eu assumo a cozinha e preparo o teu prato favorito.</p>
+      <div class="stamp"><span>RESGATADO</span></div>
+    </div>
+    <div class="cupom" onclick="this.classList.add('used')">
+      <span style="font-size: 2rem; display: block; margin-bottom: 10px;">🎬</span>
+      <h4>Vale Chamego</h4>
+      <p>Filme e cafuné ilimitado. Tu escolhes o que vamos assistir.</p>
+      <div class="stamp"><span>RESGATADO</span></div>
+    </div>
+  </div>
+  <button class="btn" onclick="goTo('safe')">Abrir o Cofre 🔐</button>
+</section>
+
+<section id="safe-screen" class="screen">
+  <span style="font-size: 3rem; margin-bottom: 10px;">🔐</span>
+  <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 10px;">Cofre Secreto</h2>
+  <p style="opacity: 0.6; margin-bottom: 30px; font-style: italic;">A data em que tudo começou (DDMMAA)</p>
+  <input type="password" id="pwd" maxlength="6" placeholder="******" inputmode="numeric" oninput="checkPwd()">
+  <p id="pwd-err">Senha incorreta! 😅</p>
+</section>
+
+<section id="letter-screen" class="screen">
+  <div class="letter-layout">
+    
+    <div class="letter">
+      <p style="font-size: 0.85rem; opacity: 0.5; margin-bottom: 15px; font-family: sans-serif;">21 de Maio de 2025</p>
+      <h2 style="font-family: 'Great Vibes', cursive; color: var(--rose); font-size: 2.5rem; margin-bottom: 20px;">Vitória Kelly,</h2>
+      <p>
+        365 dias oficiais ao teu lado. Estou a aprender a ser um homem de verdade, uma pessoa mais humana e melhor, tudo por tua causa!! Agradeço a cada momento ao teu lado e da tua família.
+      </p>
+      <p>
+        Espero que isto se torne a nossa eternidade. Na saúde e na doença vou amar-te. És a mulher mais forte do mundo!! Amo-te mais do que tudo!!
+      </p>
+      <p style="text-align: right; font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--rose); margin-top: 30px;">Com amor, Théo</p>
+    </div>
+
+    <div class="extra-photos-grid" id="extra-mural">
+    </div>
+
+  </div>
+</section>
+
+<script>
+/* ── DADOS DAS 10 FOTOS INICIAIS (POLAROID) ── */
+const fotosIniciais = [
+  {img:"img/foto1.jpeg", msg:"A nossa primeira aventura!"},
+  {img:"img/foto2.jpeg", msg:"A minha campeã favorita."},
+  {img:"img/foto3.jpeg", msg:"Orgulho em ti, Vitória."},
+  {img:"img/foto4.jpeg", msg:"Momentos com quem amamos."},
+  {img:"img/foto5.jpeg", msg:"A minha palhaça preferida!"},
+  {img:"img/foto6.jpeg", msg:"Uma deusa no Rio."},
+  {img:"img/foto7.jpeg", msg:"Rolê com o Timão!"},
+  {img:"img/foto8.jpeg", msg:"O meu lugar favorito."},
+  {img:"img/foto9.jpeg", msg:"Qualquer lugar vira festa."},
+  {img:"img/foto10.jpeg", msg:"O melhor retrovisor do mundo."},
+];
+
+/* ── DADOS DAS FOTOS EXTRAS (11 a 20) ── */
+const fotosExtras = [
+  "img/foto11.jpeg", "img/foto12.jpeg", "img/foto13.jpeg", "img/foto14.jpeg", "img/foto15.jpeg", 
+  "img/foto16.jpeg", "img/foto17.jpeg", "img/foto18.jpeg", "img/foto19.jpeg", "img/foto20.jpeg"
+];
+
+/* ── GERENCIADOR DE ECRÃS ── */
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id + '-screen').classList.add('active');
+  if(id === 'album') initStack();
+}
+
+/* ── LÓGICA DA PILHA DE FOTOS (POLAROID) ── */
+let photosGone = 0;
+function initStack() {
+  const stack = document.getElementById('stack');
+  if(stack.children.length > 0) return;
+
+  fotosIniciais.forEach((f, i) => {
+    const card = document.createElement('div');
+    card.className = 'polaroid-card';
+    card.style.zIndex = fotosIniciais.length - i;
+    
+    // Rotação leve aleatória para parecer uma pilha real
+    const r = (Math.random() * 12 - 6).toFixed(1);
+    card.style.transform = `rotate(${r}deg)`;
+
+    card.innerHTML = `<img src="${f.img}"><div class="polaroid-msg">${f.msg}</div>`;
+
+    card.onclick = () => {
+      card.classList.add('fly-away');
+      photosGone++;
+      if(photosGone === fotosIniciais.length) {
+        document.getElementById('btn-next-step').style.display = 'inline-block';
+      }
+    };
+    stack.appendChild(card);
+  });
+}
+
+/* ── MURAL DE FOTOS EXTRAS AO LADO DA CARTA ── */
+function initMural() {
+  const mural = document.getElementById('extra-mural');
+  fotosExtras.forEach(f => {
+    const div = document.createElement('div');
+    div.className = 'extra-polaroid';
+    div.style.setProperty('--r', (Math.random() * 20 - 10) + 'deg');
+    div.innerHTML = `<img src="${f}" loading="lazy">`;
+    mural.appendChild(div);
+  });
+}
+initMural();
+
+/* ── BOTÃO FUJÃO (SIM/NÃO) ── */
+const btnNao = document.getElementById('btn-nao');
+const qArea = document.getElementById('q-area');
+
+function moveBtn() {
+  const maxX = qArea.offsetWidth - btnNao.offsetWidth;
+  const maxY = qArea.offsetHeight - btnNao.offsetHeight;
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+  btnNao.style.left = x + 'px';
+  btnNao.style.top = y + 'px';
+  btnNao.style.transform = 'none'; // remove o translate inicial ao fugir
+}
+
+btnNao.addEventListener('mouseover', moveBtn);
+btnNao.addEventListener('touchstart', (e) => { e.preventDefault(); moveBtn(); }, {passive: false});
+
+function simClick() { goTo('coupons'); }
+
+/* ── COFRE (SENHA) ── */
+function checkPwd() {
+  const p = document.getElementById('pwd').value;
+  if(p.length === 6) {
+    if(p === '210525') {
+      goTo('letter');
+    } else {
+      const err = document.getElementById('pwd-err');
+      err.style.opacity = 1;
+      setTimeout(() => { err.style.opacity = 0; document.getElementById('pwd').value = ''; }, 2000);
+    }
+  }
+}
+
+/* ── PARTÍCULAS NO FUNDO ── */
+(function(){
+  const cv = document.getElementById('particles'), ctx = cv.getContext('2d');
+  let W, H, pts;
+  const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  const init = () => { pts = Array.from({length:40}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.5, sx:(Math.random()-.5)*0.2, sy:-Math.random()*0.4, o:Math.random()*0.5+0.1})); };
+  const draw = () => { ctx.clearRect(0,0,W,H); pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=`rgba(200,164,74,${p.o})`; ctx.fill(); p.x+=p.sx; p.y+=p.sy; if(p.y<0) p.y=H; }); requestAnimationFrame(draw); };
+  resize(); init(); draw(); window.onresize = resize;
+})();
+</script>
+</body>
+</html>
